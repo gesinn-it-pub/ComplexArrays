@@ -13,7 +13,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     continue-on-error: ${{ matrix.experimental }}
 
     strategy:
@@ -64,10 +64,6 @@ jobs:
         run: mkdir -p build/coverage && make ci-coverage
         if: matrix.coverage == true
 
-      - name: Run Phan
-        run: make composer-phan
-        if: matrix.coverage == true
-
       - name: Upload code coverage
         uses: codecov/codecov-action@v7
         with:
@@ -75,4 +71,8 @@ jobs:
           slug: gesinn-it-pub/ComplexArrays
           files: build/coverage/php/coverage.xml
           disable_search: true
+        if: matrix.coverage == true
+
+      - name: Run Phan
+        run: make composer-phan
         if: matrix.coverage == true
